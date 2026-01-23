@@ -1,12 +1,14 @@
 package com.ezpass.expressway.ui
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import com.ezpass.expressway.R
+import com.ezpass.expressway.base.BaseActivity
+import com.ezpass.expressway.databinding.ActivityAddItemBinding
 
-class AddItemsActivity : AppCompatActivity() {
+class AddItemsActivity : BaseActivity() {
+    private lateinit var binding: ActivityAddItemBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_add_item)
+        binding = ActivityAddItemBinding.inflate(layoutInflater)
+        setContentView(binding.root)
     }
 }

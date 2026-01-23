@@ -1,12 +1,15 @@
 package com.ezpass.expressway.ui
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import com.ezpass.expressway.R
+import com.ezpass.expressway.base.BaseActivity
+import com.ezpass.expressway.databinding.ActivityAddCustomerBinding
 
-class AddCustomersActivity : AppCompatActivity() {
+class AddCustomersActivity : BaseActivity() {
+    private lateinit var binding: ActivityAddCustomerBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_add_customer)
+        binding = ActivityAddCustomerBinding.inflate(layoutInflater)
+        setContentView(binding.root)
     }
 }

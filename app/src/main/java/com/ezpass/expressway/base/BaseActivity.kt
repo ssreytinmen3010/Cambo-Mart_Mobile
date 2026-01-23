@@ -8,11 +8,13 @@ import android.net.ConnectivityManager
 import android.os.Build
 import android.os.Bundle
 import android.view.MotionEvent
+import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import java.io.Serializable
 
 open class BaseActivity : AppCompatActivity() {
@@ -145,6 +147,13 @@ open class BaseActivity : AppCompatActivity() {
 
     private fun getActiveActivities(): List<BaseActivity> {
         return mActivity
+    }
+
+    open fun statusBarColor(color : Int) {
+        window.statusBarColor = ContextCompat.getColor(this, color)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        }
     }
 
 }
