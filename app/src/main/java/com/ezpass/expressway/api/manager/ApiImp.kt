@@ -12,12 +12,41 @@ class ApiImp : ApiManager() {
 
     // API CALL
     fun login(body : HashMap<String,Any>): Observable<ApiResWrapper<JsonElement>> =
-        mAllService.login(Header.getHeader(),body)
+        mAllService.login(Header.getHeaderAuth(),body)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
 
-    fun fetchPlate(): Observable<ApiResWrapper<JsonElement>> =
-        mAllService.fetchPlate(Header.getHeader())
+
+    fun register(body : HashMap<String,Any>): Observable<ApiResWrapper<JsonElement>> =
+        mAllService.register(Header.getHeaderAuth(),body)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
+
+    fun verifyOtp(body : HashMap<String,Any>): Observable<ApiResWrapper<JsonElement>> =
+        mAllService.verifyOtp(Header.getHeaderAuth(),body)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+
+
+    fun addItem(body : HashMap<String,Any>): Observable<ApiResWrapper<JsonElement>> =
+        mAllService.addItem(Header.getHeaderAuth(),body)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+
+    fun getItem(): Observable<ApiResWrapper<JsonElement>> =
+        mAllService.getItem(Header.getHeaderAuth())
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+
+
+    fun addCustomers(body : HashMap<String,Any>): Observable<ApiResWrapper<JsonElement>> =
+        mAllService.addCustomers(Header.getHeaderAuth(),body)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+
+    fun getCustomers(): Observable<ApiResWrapper<JsonElement>> =
+        mAllService.getCustomers(Header.getHeaderAuth())
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+
 }

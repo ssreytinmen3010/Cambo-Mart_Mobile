@@ -30,14 +30,13 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            buildConfigField("String", "BASE_URL", "\"https://parkingdev.daikou.asia/\"")
-            buildConfigField("String", "BASE_URL_NO", "\"https://parkingdev.daikou.asia/\"")
+            buildConfigField("String", "BASE_URL", "\"https://invoicedigital.onrender.com//\"")
             signingConfig = signingConfigs.getByName("release")
         }
         debug {
             isDebuggable = true
-            buildConfigField("String", "BASE_URL", "\"https://parkingdev.daikou.asia/\"")
-            buildConfigField("String", "BASE_URL_NO", "\"https://parkingdev.daikou.asia/\"")
+            buildConfigField("String", "BASE_URL", "\"https://invoicedigital.onrender.com//\"")
+            buildConfigField("String", "BASE_URL_NO", "\"https://invoicedigital.onrender.com//\"")
         }
     }
 

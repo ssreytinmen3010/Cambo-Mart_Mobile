@@ -14,8 +14,8 @@ class LoginViewModel(context: Context) : BaseViewModel(context) {
 
     private var loginDataSubscription: Subscription? = null
 
-    private val loginLiveData: MutableLiveData<JsonElement> = MutableLiveData()
-    val loginResultState: LiveData<JsonElement> get() = loginLiveData
+    private val _liveData: MutableLiveData<JsonElement> = MutableLiveData()
+    val liveData: LiveData<JsonElement> get() = _liveData
 
     private val errorLiveData: MutableLiveData<String> = MutableLiveData()
     val errorResultState: LiveData<String> get() = errorLiveData
@@ -23,7 +23,7 @@ class LoginViewModel(context: Context) : BaseViewModel(context) {
     fun login(body: HashMap<String, Any>) {
         loadingDialog.show()
         loginDataSubscription = ApiImp().login(body).subscribe({
-            loginLiveData.value = it.data!!
+            _liveData.value = it.data!!
             loadingDialog.hide()
         }, {
             object : CallBackWrapper(it, arrayListOf()) {
@@ -38,10 +38,11 @@ class LoginViewModel(context: Context) : BaseViewModel(context) {
         })
     }
 
-    fun fetchPlate() {
+
+    fun register(body: HashMap<String, Any>) {
         loadingDialog.show()
-        loginDataSubscription = ApiImp().fetchPlate().subscribe({
-            loginLiveData.value = it.data!!
+        loginDataSubscription = ApiImp().register(body).subscribe({
+            _liveData.value = it.data!!
             loadingDialog.hide()
         }, {
             object : CallBackWrapper(it, arrayListOf()) {
@@ -55,4 +56,99 @@ class LoginViewModel(context: Context) : BaseViewModel(context) {
             }
         })
     }
+
+
+    fun verifyOtp(body: HashMap<String, Any>) {
+        loadingDialog.show()
+        loginDataSubscription = ApiImp().verifyOtp(body).subscribe({
+            _liveData.value = it.data!!
+            loadingDialog.hide()
+        }, {
+            object : CallBackWrapper(it, arrayListOf()) {
+                override fun onCallbackWrapper(
+                    status: ApiManager.NetworkErrorStatus,
+                    data: String
+                ) {
+                    loadingDialog.hide()
+                    errorLiveData.value = data
+                }
+            }
+        })
+    }
+
+
+    fun addItem(body: HashMap<String, Any>) {
+        loadingDialog.show()
+        loginDataSubscription = ApiImp().addItem(body).subscribe({
+            _liveData.value = it.data!!
+            loadingDialog.hide()
+        }, {
+            object : CallBackWrapper(it, arrayListOf()) {
+                override fun onCallbackWrapper(
+                    status: ApiManager.NetworkErrorStatus,
+                    data: String
+                ) {
+                    loadingDialog.hide()
+                    errorLiveData.value = data
+                }
+            }
+        })
+    }
+
+
+    fun getItem() {
+        loadingDialog.show()
+        loginDataSubscription = ApiImp().getItem().subscribe({
+            _liveData.value = it.data!!
+            loadingDialog.hide()
+        }, {
+            object : CallBackWrapper(it, arrayListOf()) {
+                override fun onCallbackWrapper(
+                    status: ApiManager.NetworkErrorStatus,
+                    data: String
+                ) {
+                    loadingDialog.hide()
+                    errorLiveData.value = data
+                }
+            }
+        })
+    }
+
+
+    fun addCustomers(body: HashMap<String, Any>) {
+        loadingDialog.show()
+        loginDataSubscription = ApiImp().addCustomers(body).subscribe({
+            _liveData.value = it.data!!
+            loadingDialog.hide()
+        }, {
+            object : CallBackWrapper(it, arrayListOf()) {
+                override fun onCallbackWrapper(
+                    status: ApiManager.NetworkErrorStatus,
+                    data: String
+                ) {
+                    loadingDialog.hide()
+                    errorLiveData.value = data
+                }
+            }
+        })
+    }
+
+    fun getCustomers() {
+        loadingDialog.show()
+        loginDataSubscription = ApiImp().getCustomers().subscribe({
+            _liveData.value = it.data!!
+            loadingDialog.hide()
+        }, {
+            object : CallBackWrapper(it, arrayListOf()) {
+                override fun onCallbackWrapper(
+                    status: ApiManager.NetworkErrorStatus,
+                    data: String
+                ) {
+                    loadingDialog.hide()
+                    errorLiveData.value = data
+                }
+            }
+        })
+    }
+
 }
