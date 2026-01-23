@@ -3,13 +3,14 @@ package com.ezpass.expressway
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.ezpass.expressway.base.BaseActivity
 import com.ezpass.expressway.databinding.ActivityMainBinding
 import com.ezpass.expressway.fragment.CustomersFragment
 import com.ezpass.expressway.fragment.InvoiceFragment
 import com.ezpass.expressway.fragment.ItemsFragment
 import com.ezpass.expressway.fragment.SettingFragment
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
@@ -17,7 +18,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        statusBarColor(R.color.white)
         if (savedInstanceState == null) {
             openFragment(ItemsFragment())
         }
