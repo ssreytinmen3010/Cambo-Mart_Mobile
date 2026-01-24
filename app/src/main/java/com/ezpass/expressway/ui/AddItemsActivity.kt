@@ -43,7 +43,7 @@ class AddItemsActivity : BaseActivity() {
 
     private fun obSever(){
 
-        viewModel.loginData.observe(this){
+        viewModel.liveData.observe(this){
             finish()
         }
 
