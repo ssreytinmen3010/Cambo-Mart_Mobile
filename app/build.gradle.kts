@@ -30,13 +30,12 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            buildConfigField("String", "BASE_URL", "\"https://invoicedigital.onrender.com//\"")
+            buildConfigField("String", "BASE_URL", "\"https://invoicedigital.onrender.com/\"")
             signingConfig = signingConfigs.getByName("release")
         }
         debug {
             isDebuggable = true
-            buildConfigField("String", "BASE_URL", "\"https://invoicedigital.onrender.com//\"")
-            buildConfigField("String", "BASE_URL_NO", "\"https://invoicedigital.onrender.com//\"")
+            buildConfigField("String", "BASE_URL", "\"https://invoicedigital.onrender.com/\"")
         }
     }
 
@@ -93,4 +92,6 @@ dependencies {
     implementation ("io.reactivex.rxjava2:rxjava:2.2.18")
     implementation ("io.reactivex.rxjava2:rxandroid:2.1.1")
     implementation ("io.reactivex:rxandroid:1.2.1")
+    implementation("com.github.poovamraj:PinEditTextField:1.2.6")
+
 }

@@ -5,6 +5,9 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatActivity
 import com.ezpass.expressway.MyApplication
+import com.ezpass.expressway.api.model.UserModel
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import java.util.Locale
 
 class SharedPreferenceUtil {
@@ -80,6 +83,27 @@ class SharedPreferenceUtil {
         val config = Configuration(res.configuration)
         config.locale = locale
         res.updateConfiguration(config, res.displayMetrics)
+    }
+
+
+    fun saveUserSharePreference(context: Context, user: UserModel){
+        val userJson = Gson().toJson(user)
+        setStringSharePreference(context, Constants.SharedPreferenceKey.USER_KEY, userJson)
+    }
+
+    fun getUserSharePreference(context: Context): UserModel{
+        val userJson = getStringSharePreference(context, Constants.SharedPreferenceKey.USER_KEY)
+        return if(userJson!= ""){
+            val typeToken = object : TypeToken<UserModel>(){}.type
+            val gson = Gson()
+            gson.fromJson(userJson, typeToken)
+        }else{
+            UserModel()
+        }
+    }
+
+    fun clearSessionUser(context: Context){
+        setStringSharePreference(context, Constants.SharedPreferenceKey.USER_KEY, "")
     }
 
 }

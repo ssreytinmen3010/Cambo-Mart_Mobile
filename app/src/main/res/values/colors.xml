@@ -2,4 +2,24 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+
+    <color name="transparent">#00000000</color>
+
+    <color name="red_btn">#FF5555</color>
+    <color name="bluePrimary">#4F4E50</color>
+    <color name="btn_color">#57BAA1</color>
+    <color name="text_gray_color">#838383</color>
+    <color name="text_color_category">#6C6C6C</color>
+    <color name="blue_new">#192879</color>
+    <color name="green">#38be55</color>
+    <color name="green_new">#359110</color>
+    <color name="red">#e94f4f</color>
+    <color name="transparentblack30">#B2000000</color>
+    <color name="text_color_detail">#979797</color>
+    <color name="color_deposit">#4F4E50</color>
+    <color name="text_color_ev">#595959</color>
+    <color name="color_green_ev">#62B700</color>
+    <color name="red_new">#FF7171</color>
+    <color name="blue_underlined">#04007F</color>
 </resources>
