@@ -39,6 +39,8 @@ interface Constants {
             const val token = "token"
             const val isShowBoarding = "isShowBoarding"
             const val deviceToken = "device_token"
+            const val USER_KEY = "USER_KEY"
+
         }
     }
 

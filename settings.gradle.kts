@@ -21,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "expressway"
+rootProject.name = "Invoice"
 include(":app")

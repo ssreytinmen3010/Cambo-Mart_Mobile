@@ -6,6 +6,10 @@
     android:layout_height="match_parent"
     android:background="#F4F6FA">
 
+    <include
+        android:id="@+id/app_bar_layout"
+        layout="@layout/app_bar_layout" />
+
     <!-- Glass Card Container -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardLogin"
